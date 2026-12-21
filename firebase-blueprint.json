@@ -1,0 +1,305 @@
+{
+  "entities": {
+    "StoreConfigPublic": {
+      "title": "StoreConfigPublic",
+      "description": "Configurações públicas da loja visíveis para todos os visitantes.",
+      "type": "object",
+      "properties": {
+        "storeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Nome exibido da loja."
+        },
+        "storeTagline": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Subtítulo institucional exibido no topo e rodapé."
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[0-9]{0,20}$",
+          "description": "Número do WhatsApp da loja apenas com dígitos."
+        },
+        "pixKey": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "Chave PIX para pagamento manual."
+        },
+        "pixHolder": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Nome do titular da chave PIX."
+        },
+        "fixedShipping": {
+          "type": "number",
+          "description": "Valor fixo do frete em BRL (>= 0)."
+        },
+        "freeShippingThreshold": {
+          "type": "number",
+          "description": "Valor mínimo do pedido para frete grátis em BRL (0 desativa)."
+        },
+        "coupons": {
+          "type": "array",
+          "description": "Lista limitada (máx. 25) de cupons com code e percent."
+        },
+        "themeId": {
+          "type": "string",
+          "enum": ["galeria", "noir", "pinho_areia", "custom"],
+          "description": "Identificador da paleta visual ativa."
+        },
+        "customBg": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Cor hexadecimal de fundo quando themeId é custom."
+        },
+        "customAccent": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Cor hexadecimal de destaque quando themeId é custom."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp da última atualização."
+        }
+      },
+      "required": [
+        "storeName",
+        "storeTagline",
+        "whatsapp",
+        "pixKey",
+        "pixHolder",
+        "fixedShipping",
+        "freeShippingThreshold",
+        "coupons",
+        "themeId",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Peça disponível no catálogo público da loja.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "composition": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "price": {
+          "type": "number"
+        },
+        "promoPrice": {
+          "type": "number"
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 350000
+        },
+        "sizes": {
+          "type": "array"
+        },
+        "colors": {
+          "type": "array"
+        },
+        "stockBySize": {
+          "type": "object"
+        },
+        "soldCount": {
+          "type": "number"
+        },
+        "isNew": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "sku",
+        "name",
+        "category",
+        "description",
+        "composition",
+        "price",
+        "image",
+        "sizes",
+        "colors",
+        "stockBySize",
+        "soldCount",
+        "isNew",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Pedido registrado pelo checkout. Contém PII e só pode ser lido ou alterado por administradores.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "number": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "number"
+        },
+        "serverCreatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["aguardando", "pago", "enviado", "entregue", "cancelado"]
+        },
+        "stockRestored": {
+          "type": "boolean"
+        },
+        "customer": {
+          "type": "object"
+        },
+        "address": {
+          "type": "object"
+        },
+        "items": {
+          "type": "array"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "couponCode": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "shipping": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["pix", "credito", "debito", "boleto"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "id",
+        "number",
+        "createdAt",
+        "serverCreatedAt",
+        "status",
+        "stockRestored",
+        "customer",
+        "address",
+        "items",
+        "subtotal",
+        "discount",
+        "shipping",
+        "total",
+        "paymentMethod"
+      ]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Lista de UIDs autorizados como administradores adicionais.",
+      "type": "object",
+      "properties": {
+        "active": {
+          "type": "boolean"
+        }
+      },
+      "required": ["active"]
+    },
+    "AdminEmail": {
+      "title": "AdminEmail",
+      "description": "E-mail Google verificado autorizado pelo proprietário master a administrar a loja.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "active": {
+          "type": "boolean"
+        }
+      },
+      "required": ["email", "active"]
+    }
+  },
+  "firestore": {
+    "/storeConfig/{configId}": {
+      "schema": {
+        "$ref": "#/entities/StoreConfigPublic"
+      },
+      "description": "Configuração pública única da loja no documento public."
+    },
+    "/products/{productId}": {
+      "schema": {
+        "$ref": "#/entities/Product"
+      },
+      "description": "Catálogo público de peças da loja."
+    },
+    "/orders/{orderId}": {
+      "schema": {
+        "$ref": "#/entities/Order"
+      },
+      "description": "Pedidos feitos pelos clientes (contém PII — leitura e edição restritas ao admin)."
+    },
+    "/admins/{uid}": {
+      "schema": {
+        "$ref": "#/entities/AdminRole"
+      },
+      "description": "UIDs de administradores autorizados."
+    },
+    "/adminEmails/{emailId}": {
+      "schema": {
+        "$ref": "#/entities/AdminEmail"
+      },
+      "description": "E-mails Google autorizados a administrar a loja após a venda."
+    }
+  }
+}
